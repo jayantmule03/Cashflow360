@@ -31,41 +31,40 @@ Small businesses often struggle to separate **actual cash on hand** from **pendi
 ### Project Structure
 ```text
 cashflow360/
-├── docker-compose.yml          # MongoDB, Express API, and Nginx/React client services
-├── docs/screenshots/           # Application UI screenshots for README
+├── docker-compose.yml        
+├── docs/screenshots/          
 ├── k8s/
-│   ├── namespace.yaml          # cashflow360 namespace
-│   ├── mongodb.yaml            # Headless Service, 5Gi PVC, and MongoDB 7 StatefulSet
-│   ├── server-config.yaml      # ConfigMap & Secret for API env vars
-│   ├── server.yaml             # 2-replica Express API Deployment & ClusterIP Service
-│   └── client.yaml             # 2-replica React/Nginx Deployment & ClusterIP Service
+│   ├── namespace.yaml          
+│   ├── mongodb.yaml            
+│   ├── server-config.yaml     
+│   ├── server.yaml            
+│   └── client.yaml             
 ├── ArgoCD/
 │   ├── projects/
-│   │   └── cashflow360.yaml    # AppProject (cashflow360-project) scoping repo & namespace
+│   │   └── cashflow360.yaml    
 │   └── applications/
-│       └── cashflow360-app.yaml # ArgoCD Application syncing k8s/ from GitHub (auto prune/selfHeal)
+│       └── cashflow360-app.yaml 
 ├── client/
-│   ├── Dockerfile              # Multi-stage Vite build -> Nginx Alpine
-│   ├── nginx.conf              # SPA routing + /api/ reverse proxy with Docker DNS resolver
+│   ├── Dockerfile              
+│   ├── nginx.conf             
 │   └── src/
-│       ├── api.js              # Axios instance with JWT interceptor & error helper
-│       ├── Login.jsx           # Sign-in / registration view
-│       ├── Dashboard.jsx       # Summary cards, chart, add/edit form, search/filter table
-│       └── main.jsx            # App shell & auth state
+│       ├── api.js             
+│       ├── Login.jsx          
+│       ├── Dashboard.jsx       
+│       └── main.jsx            
 └── server/
-    ├── Dockerfile
-    ├── .env.example            # Environment variable template
+    ├── Dockerfile            
     ├── src/
-    │   ├── app.js              # Express app factory, CORS, JSON parser, 404 & error middleware
-    │   ├── server.js           # Env check, DB connection, HTTP server & graceful shutdown
-    │   ├── config/database.js  # Mongoose connection helper
-    │   ├── models/             # User & Transaction Mongoose schemas + indexes
-    │   ├── validators/         # Input & ObjectId validation rules
-    │   ├── middleware/         # JWT auth guard & centralized error handler
-    │   ├── controllers/        # Auth & transaction request handlers
-    │   ├── services/           # MongoDB aggregation for cash flow dashboard
-    │   └── routes/index.js     # /api route definitions
-    └── tests/                  # Node.js built-in test runner unit & API integration tests
+    │   ├── app.js              
+    │   ├── server.js           
+    │   ├── config/database.js  
+    │   ├── models/             
+    │   ├── validators/         
+    │   ├── middleware/         
+    │   ├── controllers/        
+    │   ├── services/           
+    │   └── routes/index.js     
+    └── tests/                 
 ```
 
 ### API Reference (Prefix: `/api`)
