@@ -1,0 +1,6 @@
+@import "tailwindcss";
+body { @apply bg-slate-100 text-slate-900 antialiased; }
+.card { @apply bg-white border border-slate-200 rounded-xl p-5 shadow-xs; }
+.field { @apply w-full border border-slate-300 rounded-lg px-3 py-2 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-900/20 focus:border-blue-900; }
+.btn { @apply bg-blue-950 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-blue-900 transition-colors disabled:opacity-50 cursor-pointer; }
+.btn-secondary { @apply bg-white border border-slate-300 text-slate-700 rounded-lg px-4 py-2 text-sm font-medium hover:bg-slate-50 transition-colors disabled:opacity-50 cursor-pointer; }

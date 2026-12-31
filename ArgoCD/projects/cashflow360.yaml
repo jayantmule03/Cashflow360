@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1 
+kind: AppProject              
+metadata:
+  name: cashflow360-project       
+  namespace: argocd            
+spec:
+  description: Project for cashflow360-app   
+  sourceRepos:                 
+    - https://github.com/jayantmule03/Cashflow360.git
+  destinations:                 
+    - namespace: cashflow360
+      server: https://kubernetes.default.svc  
+  clusterResourceWhitelist:    
+    - group: "*"               
+      kind: "*"                
+  namespaceResourceWhitelist:  
+    - group: "*"               
+      kind: "*"
+  roles:                       
+    - name: cashflow360-project-admins     
+      description: Admins for cashflow360-project team
+      policies:                
+        - p, proj:cashflow360-project:cashflow360-project-admins, applications, *, cashflow360-project/*, allow  

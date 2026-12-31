@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cashflow360
+  labels:
+    app: cashflow360
+    environment: production

@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cashflow360-server
+  namespace: cashflow360
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: cashflow360-server
+
+  template:
+    metadata:
+      labels:
+        app: cashflow360-server
+
+    spec:
+      containers:
+        - name: server
+          image: jayantmule02/cashflow360-server:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 5000
+              name: http
+
+          envFrom:
+            - configMapRef:
+                name: cashflow360-server-config
+
+            - secretRef:
+                name: cashflow360-server-secret
+
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 5
+
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 5000
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 5
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cashflow360-server
+  namespace: cashflow360
+spec:
+  type: ClusterIP
+
+  selector:
+    app: cashflow360-server
+
+  ports:
+    - name: http
+      port: 5000
+      targetPort: 5000
+      protocol: TCP
